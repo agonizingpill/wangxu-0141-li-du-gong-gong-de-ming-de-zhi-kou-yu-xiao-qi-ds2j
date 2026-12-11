@@ -1,5 +1,5 @@
 """CLI and HTTP command table for 里读 · 公共地名地址口语消歧."""
-from domain import districts, roads, aliases, editions, readbacks
+from domain import districts, roads, aliases, editions, readbacks, letters, visits
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -31,6 +31,10 @@ OPERATIONS = {
     'history-address-slip': (readbacks.history, TEAM),
     'withdraw-address-slip': (readbacks.withdraw, ADMIN),
     'list-address-slip': (readbacks.available, ALL),
+    'letter-intake': (letters.register, TEAM),
+    'list-letter-households': (letters.list_letters, ALL),
+    'open-visit-slip': (visits.open_slip, TEAM),
+    'inspect-visit-slip': (visits.inspect, ALL),
 }
 
 # Reads and policy-sensitive outcomes observe the newest upstream versions.
@@ -59,6 +63,8 @@ NO_REPLAY = frozenset({
     'history-address-slip',
     'withdraw-address-slip',
     'list-address-slip',
+    'list-letter-households',
+    'inspect-visit-slip',
 })
 
 
